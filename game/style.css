@@ -1,0 +1,49 @@
+/* The Sunken Signal Station — page shell around the canvas room. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(1200px 700px at 50% 30%, #14313d 0%, #08161d 55%, #040b10 100%);
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e8dcc0;
+}
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+#room {
+  width: min(1280px, 98vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 3px #2c4a55, 0 0 44px rgba(64, 160, 170, 0.18);
+  cursor: pointer;
+  background: #0d222b;
+}
+#fallback {
+  margin: 0;
+  max-width: 900px;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: #b9c9bd;
+}
+/* Screenshot staging (?shot=1..4): the canvas fills the frame exactly. */
+body.shot-mode #stage { padding: 0; gap: 0; min-height: 0; }
+body.shot-mode #room {
+  width: 1280px;
+  height: 720px;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.shot-mode #fallback { display: none; }
+
+@media (max-height: 780px) {
+  #fallback { display: none; }
+  #stage { padding: 4px; }
+}
